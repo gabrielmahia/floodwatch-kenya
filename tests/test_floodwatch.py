@@ -132,3 +132,14 @@ class TestDataFiles:
             data = json.load(f)
         by_name = {c["name"]: c for c in data["cities"]}
         assert by_name["Nairobi"]["resilience_score"] < by_name["Rotterdam"]["resilience_score"]
+
+
+def test_map_needs_no_api_key_or_outside_icons():
+    """CARTO backgrounds now need a key and the pin images stopped loading, so the live map was unreadable."""
+    import pandas as pd
+    from utils.map_utils import build_incident_map
+    row = {"location": "Test", "city_id": "nairobi", "city_name": "Nairobi", "date": "2024-01-01", "zone": "z", "severity": "High", "deaths": 0,
+           "displaced": 1, "cause": "c", "infra_damage_ksh_m": 1, "response_days": 1, "policy_enforced": "true", "policy_existed": "true", "lat": -1.29, "lon": 36.82}
+    page = build_incident_map(pd.DataFrame([row]), city_id="nairobi").get_root().render()
+    assert "openstreetmap.org" in page and "cartocdn" not in page
+    assert "L.circleMarker" in page and "AwesomeMarkers.icon" not in page

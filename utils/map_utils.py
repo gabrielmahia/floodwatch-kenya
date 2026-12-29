@@ -31,7 +31,7 @@ RIPARIAN_ZONES_BY_CITY = {
 }
 
 SEVERITY_ICON_COLORS = {
-    "Critical":"red","High":"orange","Medium":"beige","Low":"green",
+    "Critical":"#C62828","High":"#EF6C00","Medium":"#F9A825","Low":"#2E7D32",
 }
 
 def _base_map(center=None, zoom=12, nation_view=False) -> folium.Map:
@@ -42,7 +42,7 @@ def _base_map(center=None, zoom=12, nation_view=False) -> folium.Map:
         center = NAIROBI_CENTER
     return folium.Map(
         location=center, zoom_start=zoom,
-        tiles="CartoDB dark_matter", prefer_canvas=True,
+        tiles="OpenStreetMap", prefer_canvas=True,
     )
 
 def _add_riparian(m, city_id=None):
@@ -51,7 +51,7 @@ def _add_riparian(m, city_id=None):
         for city_zones in RIPARIAN_ZONES_BY_CITY.values():
             zones = {**zones, **city_zones}
     for river_name, coords in zones.items():
-        folium.PolyLine(locations=coords, color="#4FC3F7", weight=3,
+        folium.PolyLine(locations=coords, color="#0277BD", weight=3,
                         opacity=0.7, tooltip=f"{river_name} (riparian corridor)",
                         dash_array="8 4").add_to(m)
 
@@ -64,7 +64,7 @@ def build_incident_map(incidents_df: pd.DataFrame,
     _add_riparian(m, city_id=None if nation_view else city_id)
 
     for _, row in incidents_df.iterrows():
-        color = SEVERITY_ICON_COLORS.get(row["severity"], "gray")
+        color = SEVERITY_ICON_COLORS.get(row["severity"], "#616161")
         enforced_str = "✅ Enforced" if str(row.get("policy_enforced","")).lower()=="true" else "❌ Not enforced"
         existed_str  = "✅ Existed"  if str(row.get("policy_existed","")).lower()=="true"  else "❌ None"
         city_str = f"<br><span style='color:#888'>{row.get('city_name','')}</span>" if nation_view and "city_name" in row else ""
@@ -83,11 +83,11 @@ def build_incident_map(incidents_df: pd.DataFrame,
           <b>Policy enforced:</b> {enforced_str}
         </div>"""
 
-        folium.Marker(
+        folium.CircleMarker(   # drawn on the map itself: the icon pins needed an outside image that no longer loads
             location=[row["lat"], row["lon"]],
             popup=folium.Popup(popup_html, max_width=280),
             tooltip=f"{row.get('city_name','') + ' · ' if nation_view and 'city_name' in row else ''}{row['severity']}: {row['location']}",
-            icon=folium.Icon(color=color, icon="tint", prefix="fa"),
+            radius={"Critical": 9, "High": 7}.get(row["severity"], 5), color="#FFFFFF", weight=1, fill=True, fill_color=color, fill_opacity=0.9,
         ).add_to(m)
     return m
 
