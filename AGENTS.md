@@ -7,7 +7,7 @@ the context needed to work reliably in this repository.
 
 Flood intelligence and policy tracking for Kenya. Data: NDOC reports.
 
-**Live app:** https://floodwatchkenya.streamlit.app  
+**Live app:** https://floodwatch-kenya.streamlit.app  
 **Portfolio:** https://gabrielmahia.github.io
 
 ## Structure
