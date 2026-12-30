@@ -24,12 +24,12 @@ st.markdown("""
 st.markdown("# 📣 Community Report")
 st.markdown(
     "Submit a flood incident or infrastructure failure from any Kenyan city. "
-    "Reports are reviewed before appearing on the incident map."
+    "Reports are marked unverified and are not added to the incident map automatically."
 )
 st.info(
     "**Privacy notice:** Location data is stored locally and excluded from the public repository. "
     "SMS gateway in development — see README § 6.5 for timeline. "
-    "For urgent emergencies call **999** or the Kenya Red Cross **0800 723 253**."
+    "For urgent emergencies call **999** or **112**, or the Kenya Red Cross **1199**. **This form does not alert anyone.**"
 )
 
 cities = active_cities()
@@ -109,7 +109,7 @@ with tab2:
 
 st.divider()
 st.markdown("### SMS / WhatsApp reporting")
-st.markdown("Send flood reports via SMS to **+254 800 723 253** (NDOC hotline) or WhatsApp **+254 721 337 885** (Kenya Red Cross). Reports submitted here are logged and available to county emergency coordinators.")
+st.markdown("Not available yet. Reports submitted here are saved in this demo app only, may be lost when it restarts, and are **not sent to any emergency service or county**. For help call **999**, **112** or the Kenya Red Cross on **1199**. The planned design:")
 st.markdown("""
 Remove the web access barrier for communities in Mathare, Kibera, Garissa, Budalangi, and Mandera:
 ```
